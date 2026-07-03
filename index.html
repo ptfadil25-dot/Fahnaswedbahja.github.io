@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding Invitation of Fahnas & Bahja</title>
+    <style>
+        :root {
+            --primary-dark: #1E3322; /* Royal Islamic Emerald Green */
+            --accent-gold: #C5A059;  /* Elegant Metallic Gold Accent */
+            --bg-cream: #FAF6F0;     /* Soft Premium Ivory Cream */
+            --card-ivory: #FFFFFF;
+        }
+
+        /* Completely lock scrolling for an app-like card feel */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Playfair Display', 'Didot', 'Georgia', serif;
+            background-color: var(--bg-cream);
+            color: var(--primary-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Premium Fullscreen Islamic Pattern Background Wrapper */
+        .wrapper {
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            padding: 20px;
+            /* High-quality vector seamless arabesque / islamic geometric background pattern */
+            background: linear-gradient(rgba(250, 246, 240, 0.88), rgba(250, 246, 240, 0.92)), 
+                        url('https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1000&q=80') no-repeat center center/cover;
+            border: 12px solid var(--primary-dark);
+            position: relative;
+        }
+
+        /* Main Invitation Container Frame */
+        .invitation-card {
+            background: var(--card-ivory);
+            padding: 35px 25px;
+            box-shadow: 0 20px 50px rgba(30, 51, 34, 0.12);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            max-width: 450px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        /* Traditional Islamic intricate corner borders inside the card */
+        .invitation-card::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            pointer-events: none;
+        }
+
+        .bismillah {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .blessing-text { 
+            font-size: 0.75rem; 
+            letter-spacing: 3px; 
+            text-transform: uppercase;
+            margin: 0 0 25px 0; 
+            color: var(--accent-gold);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .sub-invite {
+            letter-spacing: 1.5px; 
+            text-transform: uppercase; 
+            font-size: 0.7rem; 
+            color: #55665A;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        h1 { 
+            font-size: 3.2rem; 
+            margin: 0; 
+            font-weight: 400; 
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+        }
+
+        .and-sign {
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            display: block;
+            margin: 5px 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-transform: lowercase;
+            font-style: italic;
+        }
+
+        .date-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1rem;
+        }
+
+        .date-side {
+            font-size: 0.8rem;
+            color: #7A8E83;
+        }
+
+        .date-main {
+            font-size: 2.4rem;
+            font-weight: 400;
+            border-left: 1px solid #D6C7BD;
+            border-right: 1px solid #D6C7BD;
+            padding: 0 20px;
+            color: var(--accent-gold);
+        }
+
+        .time-block {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .btn {
+            background-color: var(--primary-dark);
+            color: #FAF6F0;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border: 1px solid var(--primary-dark);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover { 
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* Fullscreen Pop-up overlay for the location page */
+        .location-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 51, 34, 0.96); /* Elegant dark translucent backing */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Activate pop-up */
+        .location-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .venue-card {
+            background: var(--card-ivory);
+            padding: 45px 30px;
+            border: 1px solid var(--accent-gold);
+            max-width: 400px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .location-overlay.active .venue-card {
+            transform: scale(1);
+        }
+
+        .venue-card::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+        }
+
+        .badge {
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .venue-card h3 {
+            margin: 0 0 20px 0;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--primary-dark);
+        }
+
+        .details-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin: 6px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #55665A;
+            margin: 25px 0;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .maps-link {
+            display: inline-block;
+            background-color: var(--primary-dark);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            padding: 12px 28px;
+            border: 1px solid var(--primary-dark);
+            transition: all 0.2s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .maps-link:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #7A8E83;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .close-btn:hover {
+            color: red;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main Dynamic Frame Area -->
+    <div class="wrapper">
+        
+        <div class="invitation-card">
+            <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <p class="blessing-text">With the blessing of Allah</p>
+            
+            <p class="sub-invite">We joyfully invite you to the wedding ceremony of</p>
+            
+            <h1>Fahnas</h1>
+            <span class="and-sign">weds</span>
+            <h1 style="margin-bottom: 10px;">bahja</h1>
+            
+            <p style="font-style: italic; font-size: 0.9rem; color: #55665A; margin-top: 15px; font-family: 'Playfair Display', serif;">
+                Kindly grace the occasion with your presence and Duas
+            </p>
+
+            <div class="date-container">
+                <div class="date-side">August</div>
+                <div class="date-main">2</div>
+                <div class="date-side">Sunday</div>
+            </div>
+            
+            <div class="time-block">
+                2026 &nbsp;|&nbsp; 11:00 AM – 3:00 PM
+            </div>
+
+            <!-- Triggers popup layout instantly without scroll shifting -->
+            <button class="btn" onclick="toggleLocation(true)">View Location Details</button>
+        </div>
+
+    </div>
+
+    <!-- LOCATION OVERLAY PAGE -->
+    <div class="location-overlay" id="locationPage">
+        <div class="venue-card">
+            <span class="badge">The Venue</span>
+            <h3>Emerald Palace</h3>
+            
+            <p class="details-text">Kurukkol Kunnu, Vailathur, Tirur</p>
+            <p class="details-text"><strong>Timing:</strong> 11:00 AM to 3:00 PM</p>
+            
+            <p class="note">"And among His signs is this, that He created for you mates from among yourselves, that you may dwell in tranquility with them..."</p>
+            
+            <a class="maps-link" href="https://maps.app.goo.gl/TxEy1E2fggaFLNVaA" target="_blank">📍 Open in Google Maps</a>
+            
+            <button class="close-btn" onclick="toggleLocation(false)">✕ Close Window</button>
+        </div>
+    </div>
+
+    <!-- Native Interaction Handler script -->
+    <script>
+        function toggleLocation(show) {
+            const overlay = document.getElementById('locationPage');
+            if (show) {
+                overlay.classList.add('active');
+            } else {
+                overlay.classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
